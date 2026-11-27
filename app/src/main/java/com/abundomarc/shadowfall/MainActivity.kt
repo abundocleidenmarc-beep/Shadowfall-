@@ -92,7 +92,7 @@ private class GameView(context: android.content.Context) : View(context) {
         color(Color.argb(75,90,130,180)); canvas.drawCircle(w*.77f,h*.88f,27f,p); text(canvas,"DODGE",w*.77f-23,h*.88f+5,10f,Color.WHITE,true)
         invalidate()
     }
-    private fun canvasColor(a:Int,r:Int,g:Int)=Color.argb(a,r,g)
+    private fun canvasColor(a:Int,r:Int,g:Int)=Color.argb(a.coerceIn(0,255),r.coerceIn(0,255),g.coerceIn(0,255),210)
     override fun onTouchEvent(e: MotionEvent): Boolean {
         val w=width.toFloat(); val h=height.toFloat()
         when(e.actionMasked) {
